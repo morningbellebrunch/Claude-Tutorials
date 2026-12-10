@@ -182,7 +182,7 @@
   #dock button svg{width:21px;height:21px}
   #dock button[aria-current="page"]{color:var(--ink)}
   #dock button:focus-visible{outline:2px solid var(--mb-teal);outline-offset:-2px}
-  @media (max-width:480px){.app-grid{grid-template-columns:repeat(3,1fr);gap:1.3rem 0.5rem}.app-icon{width:74px;height:74px;font-size:29px;border-radius:21px}.glass{padding:1.05rem 1.1rem}#dock button{min-width:56px}}
+  @media (max-width:480px){.app-grid{grid-template-columns:repeat(3,1fr);gap:1.3rem 0.5rem}.app-icon{width:74px;height:74px;font-size:29px;border-radius:21px}.glass{padding:1.05rem 1.1rem}#dock button{min-width:50px;padding:0 3px;font-size:9px}}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -212,8 +212,10 @@
   <span class="dock-pill" aria-hidden="true"></span>
   <button type="button" data-go="start" data-c="153,201,97"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>Start</button>
   <button type="button" data-go="tools" data-c="255,222,92"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>Tools</button>
+  <button type="button" data-go="dashboards" data-c="255,222,92"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Dashboards</button>
   <button type="button" data-go="fix" data-c="252,130,109"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>Fix it</button>
   <button type="button" data-go="c101" data-c="155,196,188"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg>Claude 101</button>
+  <button type="button" data-go="github" data-c="252,175,65"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg>GitHub 101</button>
 </nav>
 
 <script>
@@ -228,13 +230,14 @@
 var P_START="I am attaching [tool file name]. Change only this one thing: [describe it, and say where it is on the screen]. Keep everything else exactly the same. Do not rebuild the page. When you are done, tell me in plain words what you changed and give me the new file.";
 var P_CHECK="Before I upload this, list every place you changed in the file, in plain words, and tell me one thing I should click to confirm nothing else broke.";
 var LOOP=[
- ["Save a copy first","Download the current file from GitHub or your folder. Rename the copy with today's date, like People Tool 2026 12 10 backup. If anything goes wrong, this copy is your undo."],
- ["Open the right Claude project","Start a new chat inside the project for that area. The project already holds our rules, so Claude knows the brand."],
- ["Attach the file, ask for one change","Name the exact thing and where you see it on screen. One change per request. Small asks come back right."],
+ ["Get the file and save a backup","Open the tool's folder on GitHub, click the file, and download it. GitHub 101 shows every click. Make a copy and add today's date to the name, like People Tool backup Dec 10. If anything goes wrong, this copy is your undo."],
+ ["Open Claude and the right project","Go to claude.ai, sign in, and open the project for that area. The project already holds our rules, so Claude knows our words and our brand."],
+ ["Attach the file and ask for one change","Click the plus or paperclip button in the message box and choose the file. Then type the one change and say where you see it on the screen."],
  ["Make Claude explain what it changed","Ask for a plain words list of every change. If the list is longer than what you asked for, say: undo that, make only the one change."],
- ["Test it on your own screen","Open the new file in your browser. Check the thing you changed, then check one thing you did not touch."],
- ["Upload it to GitHub, same file name","Open the tool's repository, choose Add file, then Upload files, drop the new file, keep the exact same name, and commit."],
- ["Check the live address","Wait about a minute, then refresh hard. Open it on your phone too. Still the old version? Wait another minute."]
+ ["Download the new file from Claude","Claude shows the new file as a card under its answer. Click it to download. If Claude gave you code in the chat instead, say: give me this as a downloadable file. Check the file name matches the original. If it does not, rename it to match before you upload."],
+ ["Test it on your own screen","Double click the downloaded file to open it in your browser. Check the thing you changed, then check one thing you did not touch."],
+ ["Upload it to GitHub with the same file name","Open the tool's folder on GitHub, click Add file, then Upload files, drop the new file in, and click the green Commit changes button. Same name means it replaces the old one."],
+ ["Check the live address","Wait about a minute, then refresh the page. Open it on your phone too. Still the old version? Wait another minute and refresh again."]
 ];
 var RULES=[
  "One change per request. Then test. Then the next change.",
@@ -287,24 +290,36 @@ var TOOLS=[
   update:[["Reword a section","Point at the exact paragraph on screen. Claude will find it and change only that text."],["Add or remove a checklist line","The closing almanac is a list. One line is one standard."],["Keep the Hub in step","If you rename a chapter or a heading, ask Claude to update the Pre Shift list in the Hub as a second request."]],
   prompts:[["Reword a paragraph","I am attaching the Gardener's Guide file. In the chapter [name], change the paragraph that starts with [first words] to say: [new text]. Change only that paragraph."],["Add a checklist line","I am attaching the Gardener's Guide file. Add one line to the closing almanac checklist: [standard]. Put it [where]. Change nothing else."]],
   test:"Open the guide, go to the chapter you changed, and read it once on your phone. Confirm the Next button still works."},
- {id:"weekly",name:"Weekly Dashboard",icon:"📊",sub:"The week in numbers",repo:"[ask Mike to confirm the repo name]",
-  tldr:"The Weekly Dashboard is the Monday flash: one summary page, the full dashboard, month to date, the Leaf Race and trends. A new week means giving Claude the Toast reports and asking it to add that week's numbers.",
+ {id:"weekly",group:"dash",name:"KPI Dashboard",icon:"📊",sub:"The week in numbers",repo:"[ask Mike to confirm the repo name]",
+  tldr:"The KPI Dashboard is the Monday flash: one summary page, the full dashboard, month to date, the Leaf Race and trends. A new week means giving Claude the Toast reports and asking it to add that week's numbers.",
   use:[["Pick the restaurant and the week","The two menus at the top set what you see. Summary is the week on one page. Dashboard shows every restaurant and every number for that week."],["Read the colors","Green is on or better than target. Yellow is off by 1% or less. Red is off by more than 1%. Two yellows in a row on the same line turns red."],["Use Month to date and Trends","Month to date builds the period week by week. Trends shows running totals for sales, contribution, prime, labor and COGS against target or last year."],["Check the Leaf Race","This tab shows catering and events standings for the month and the goal for each restaurant."],["Export what you need","Export PDF prints the page you are on. Export package puts Summary, Dashboard and Month to date in one PDF, in that order."]],
   useNotes:[["warn","This dashboard is not public and never goes to guests or social media. Do not forward the numbers outside the leadership team. Manager pay is inside total labor and is never shown on its own."],["sun","Every Monday the Summary page is the one to send up. Run the Monday flash prompt in the Ops and Numbers project to build it."]],
   update:[["Know what a week is made of","Each week is a block of numbers, one row per restaurant, plus a few written takeaways for the Summary page. The sources are the Toast Sales Summary, the Toast Labor Summary, the labor targets from People Tool, and COGS from DataCentral."],["Add the new week","Give Claude the reports for the new week and the dashboard file. Ask it to add one week and leave every earlier week alone. Non inventory weeks carry the last COGS forward, and the page notes that."],["Fix a number after the fact","If a Toast figure was wrong or COGS arrives late, tell Claude the restaurant, the week and the new number. It changes that one value."],["Update the Leaf Race","At the start of each month, give Claude the new goal and the Product Mix for the Catering and Events menu."]],
-  prompts:[["Add a new week","I am attaching the Weekly Dashboard file and these reports for [week and period]: Toast Sales Summary, Toast Labor Summary, and the labor targets from People Tool. COGS is [attached or carried from last week]. Add this one week to the dashboard for every restaurant. Write three to four takeaways for the Summary page. Do not change any earlier week. Never show manager salaries. Tell me every number you entered so I can check it against Toast."],["Correct one number","I am attaching the Weekly Dashboard file. For [restaurant] in [week], change [the number] from [old] to [new]. Change only that value and tell me which totals move because of it."],["Update the Leaf Race","I am attaching the Weekly Dashboard file and the Product Mix for the Catering and Events menu, month to date. The goal is [amount] per restaurant. Update the Leaf Race standings and the goal, and change nothing else."]],
+  prompts:[["Add a new week","I am attaching the KPI Dashboard file and these reports for [week and period]: Toast Sales Summary, Toast Labor Summary, and the labor targets from People Tool. COGS is [attached or carried from last week]. Add this one week to the dashboard for every restaurant. Write three to four takeaways for the Summary page. Do not change any earlier week. Never show manager salaries. Tell me every number you entered so I can check it against Toast."],["Correct one number","I am attaching the KPI Dashboard file. For [restaurant] in [week], change [the number] from [old] to [new]. Change only that value and tell me which totals move because of it."],["Update the Leaf Race","I am attaching the KPI Dashboard file and the Product Mix for the Catering and Events menu, month to date. The goal is [amount] per restaurant. Update the Leaf Race standings and the goal, and change nothing else."]],
   test:"Pick the new week and each restaurant. Check sales and labor against the Toast reports you used. Then open Trends and confirm the line extends by one week and earlier weeks look the same. Export the package PDF once."},
- {id:"reviews",name:"Reviews Dashboard",icon:"⭐",sub:"Google, Yelp and Toast Local",repo:"[ask Mike to confirm the repo name]",
+ {id:"reviews",group:"dash",name:"Reviews Dashboard",icon:"⭐",sub:"Google, Yelp and Toast Local",repo:"[ask Mike to confirm the repo name]",
   tldr:"The Reviews Dashboard gathers Google, Yelp and Toast Local reviews in one place so the GMs can reply fast and Erica can spot patterns. Before you change it, have Claude read the file and explain how it gets its reviews.",
   use:[["Open it each morning","Check for new reviews at each restaurant. Negative reviews get a reply within 24 hours."],["Sort by restaurant","Look at East Beltline, Breton and Standale one at a time. Standale has the fewest reviews, so every new one counts."],["Send what you find to Poppy","Copy a review into the Guest Experience project and ask for a reply. Use the Reply to a review prompt from that project's Start Here card."],["Run the Monday digest","Paste the week's reviews into the same project and ask for the weekly digest. If the same complaint shows up at two restaurants, it is a system issue, so tell Shelby."]],
-  useNotes:[["warn","Anything that mentions a safety issue or an injury does not get a public reply. Send it to Shelby the same day."],["sun","The weekly numbers on the Weekly Dashboard carry each restaurant's star average and review count, so the two tools should tell the same story."]],
+  useNotes:[["warn","Anything that mentions a safety issue or an injury does not get a public reply. Send it to Shelby the same day."],["sun","The weekly numbers on the KPI Dashboard carry each restaurant's star average and review count, so the two tools should tell the same story."]],
   update:[["Start with a plain words tour","Give Claude the file and ask it to explain where the reviews come from, what is typed in by hand and what updates itself. Do this before any change."],["Change what it shows","Add or remove a restaurant, change the order, or change how a number is labeled. Ask for one change at a time."],["Fix a feed that stopped","If one source stops showing new reviews, tell Claude which source and when you last saw a new review. It can look for the cause in the file."]],
   prompts:[["Explain the file first","I am attaching the Reviews Dashboard file. Explain in plain words where the reviews come from, which parts update by themselves and which parts I have to update by hand. Do not change anything yet."],["Add or change a restaurant","I am attaching the Reviews Dashboard file. [Add / Remove / Rename] the restaurant [name]. Match how the other restaurants are shown. Change nothing else."],["Fix a stopped source","I am attaching the Reviews Dashboard file. New [Google / Yelp / Toast Local] reviews stopped showing on [date]. Find out why, explain it in plain words, and tell me what I need to do before you change anything."]],
   test:"Open the dashboard, check each restaurant, and compare the newest review shown against the newest review on the source site. Then confirm the other two sources look the same as before.",
-  open:"Before handover, Mike confirms whether the dashboard and the daily review search keep running after he leaves, who has admin access, and the repo name."}
+  open:"Before handover, Mike confirms whether the dashboard and the daily review search keep running after he leaves, who has admin access, and the repo name."},
+ {id:"marketing",name:"Marketing with Claude",icon:"📣",sub:"Weekly posts with Clarabelle",norepo:true,repo:"None",
+  tldr:"Marketing runs from a Claude project called Clarabelle. Each week you paste in a short prompt and get finished Instagram and Facebook posts. You check them against the menu, get approval, and post them yourself.",
+  open:"Before handover, Mike confirms the Clarabelle project is set up, names who runs social day to day, confirms Shelby approves every post and names a backup, and moves admin access for Instagram, Facebook and Toast Advertising to Shelby or Erica in person.",
+  use:[["Open the Clarabelle project","Open Claude and choose the Clarabelle project. It already knows our voice, our three restaurants and our rules. Do not start in a blank chat."],["Monday, plan the week","Send the Monday prompt below. You get a day by day plan for Instagram and Facebook with every post written out, ready to copy."],["Thursday, the weekend feature post","Send the Thursday prompt with the dish and drink from Chef Wes and attach a photo. No photo? Claude tells you what to shoot. Only run this if Belle Drops are confirmed for the week."],["Any day, catering or private events","Use the catering prompt to get one Instagram post and one Facebook post that push office catering, home hosts or private events."],["Monday, read the guest feedback","Paste in the week's reviews and comments. Claude tells you what guests loved, flags anything Shelby needs to see, and builds a post around a real guest quote. It never changes their words."],["Check the draft before it goes out","Read every day, time, price and item against the current menu. Anything Claude could not confirm sits in [brackets] at the bottom. Fix those first. Each draft also shows a score, and 40 of 50 or higher passes."]],
+  useNotes:[["warn","Do not promote Morning Belle Rewards, Early Belle, Belle Drops in 2027 or the weekday specials until Shelby or Erica says in the chat that it is live."],["warn","Claude will not write about closings, staffing or ownership. Those statements come from MHG leadership only. It will never write about sales numbers or contest results either."],["sun","Claude never invents a guest quote or a review. Paste in real ones and it uses them word for word."]],
+  usePrompts:[["Monday: plan the week","Plan this week's social for Morning Belle, [dates]. Give me a simple day by day plan for Instagram and Facebook, 4 to 6 posts total. Include one Belle Drop post for Friday if Belle Drops are confirmed this week, one catering or private events post, and one post about a signature item. Then write every post in full, ready to copy, with the Belle Standard Filter score under each one. Anything you cannot confirm from the menu goes in [brackets] at the bottom. This week's news: [anything happening, or nothing special]."],["Thursday: Belle Drop weekend","Write this weekend's Belle Drop posts for Instagram and Facebook. Food feature: [dish name and description from Wes]. Drink feature: [drink name]. Lead with the food, pair the drink. Running Friday to Sunday at [all three restaurants or which ones]. I am attaching the photo. If no photo is attached, tell me what to shoot."],["Any day: catering or private events","Write one Instagram post and one Facebook post that push [catering for offices / catering for home hosts / private events]. Use the Bring the Belle or Your people, Your Morning Belle campaign lines. The goal is [inquiries / orders for a date / a specific event type]. Score each one."],["Monday: guest feedback read","Here are this week's reviews and guest comments: [paste them]. Tell me in 5 lines or less: what guests loved most, what they mentioned most, and anything Shelby needs to see right away. Then pull out up to 3 real guest quotes we could share, word for word, and write one Instagram post built around the best one. Do not change their words."],["Influencer reply","An influencer replied to our invite. Here is their message: [paste]. Write our reply. Keep it warm and short. Remind them to tag @morningbellebrunch and #gifted."],["Google ad refresh in Toast","Write new Google ad copy for Toast Advertising for [restaurant]. Focus on [dish, catering, or weekend brunch]. Give me headlines and descriptions that fit Google's length limits. Menu prices are fine if they match the current menu."],["Slow week","This week looks slow. Plan a You're the Story week: posts that invite guests to share their Morning Belle moments with #YoureTheStory, no discounts, no pushing. Write the kickoff posts for Instagram and Facebook."]],
+  update:[["Replace the menu file when the menu changes","Every item and price in a post comes from the menu file in the project. When the print menu changes, delete the old file and upload the new one. Without that, Claude writes old prices."],["Retire what has ended","Jingle Belle ended January 3. On January 4 remove the Jingle Belle flyer from the project and swap the Toast ads to evergreen. Claude will not promote Jingle Belle after that date."],["Tell Claude when a program is live","Claude holds back Rewards, Early Belle, Belle Drops in 2027 and the weekday specials. When Shelby or Erica confirms one is live, say so in the chat and Claude starts writing about it."],["Refresh the influencer list","Export a fresh copy of the influencer sheet before each outreach session. An old copy goes stale."],["Change a rule","The rules sit in the project's instructions. To change one, ask Claude for the exact new wording, then paste it into the instructions yourself. Change one rule at a time."]],
+  prompts:[["A program is now live","Shelby confirmed that [program] is live at [restaurants] starting [date]. From now on you can write about it. Write this week's posts to include it, and use only the details I have given you."],["Check drafts after a new menu","I replaced the menu file with the new print menu. Check every post you wrote this week against it and list each price, item or day that is now wrong."],["Change one rule","I want to change this rule in the project instructions: [paste the rule]. New version: [what you want]. Show me the exact text to paste in. Change nothing else."]],
+  test:"Ask Claude: which days, times, prices and items in these posts did you confirm from the menu file, and which did you not? Fix anything in brackets, show Shelby the drafts, and post them yourself on Instagram and Facebook."}
 ];
 
 var C101=[
+ ["Open Claude","Go to claude.ai and sign in with your Meritage email. If you cannot sign in, ask Shelby or Mike for a seat. On your phone, use the Claude app."],
+ ["Attach a file","Click the plus or paperclip button in the message box and pick the file. Wait until you see the file name above the box, then send. Claude only works from files you attach or text you paste."],
+ ["Get a file back","When Claude builds or changes a file, it shows up as a card under the answer. Click the card to open it, then use the download button. If you only see code in the chat, ask: give me this as a downloadable file."],
  ["What Claude is","Claude is an assistant you talk to in plain words. It reads what you give it, writes, builds web pages like our tools, and explains its work. It does not know our restaurants until you tell it, which is why we use Projects."],
  ["Use the project, not a blank chat","A project is a folder that holds our rules and files for one area, like Ops and Numbers or Training. Open the right project first and Claude already knows the brand, the words we use and what to avoid. Each person has their own seat in the Meritage Claude account."],
  ["Start every project with its Start Here card","Each project has a Start Here card with the prompts we use most. Copy one, fill in the brackets, and send it. You do not need to invent the wording."],
@@ -313,6 +328,7 @@ var C101=[
  ["Let Claude ask you first","When the job is fuzzy, tell Claude to ask before it starts. It will ask the questions that matter and then do the work once."],
  ["Check the work","Claude can be wrong, and it can sound sure when it is. Check every number against the source, every name against the roster, and every price against the current menu before anything goes out."],
  ["Keep private things private","Never paste a password, PIN, login, card number or anything personal about a Gardener. Do not paste manager pay. If you are unsure, ask Claude to scan your message for anything private before you send it."],
+ ["When you are stuck, show Claude","Take a screenshot of what you see and attach it. Say what you were trying to do. Claude can read the screenshot and tell you what to click next."],
  ["Keep the chat tidy","One chat per job. Start a new chat for a new topic. Long chats get slower and Claude can lose the early details, so paste the key facts again if a chat runs long."]
 ];
 var C101P=[
@@ -321,7 +337,29 @@ var C101P=[
  ["Ask for a shorter answer","Give me the TLDR in two sentences. Then wait. I will ask for more if I need it."],
  ["Ask Claude to teach you","Explain this like I run restaurants and have never written code. Use one example from a restaurant."]
 ];
+
+var GH=[
+ ["What GitHub is for us","GitHub is a storage place on the internet. Each tool has its own folder there, called a repository, holding the tool's file. When you put a new file in the folder, the tool's live address shows the new version about a minute later. You do not install anything."],
+ ["Sign in","Go to github.com and sign in. Ask Mike which account to use. Never type that login into Claude or send it in a message."],
+ ["Find the tool's folder","After you sign in, look for the repository with the tool's name. The Start page lists the name for each tool. Click it. You will see a list of files."],
+ ["Download the current file","Click the tool's file name in the list. On the file page, click the download icon near the top right of the file. Save it somewhere you can find it, like a folder called Tool Backups."],
+ ["Upload the new file","Go back to the tool's folder page. Click Add file, then Upload files. Drag your new file into the box, or click to choose it. The file name must match the old one exactly."],
+ ["Click Commit changes","Scroll down and click the green Commit changes button. Commit is GitHub's word for save. You are done. The old file is replaced, and GitHub keeps the earlier version in its history."],
+ ["Check the live address","Wait about a minute. Open the tool's live address and refresh. On a computer, hold Ctrl and press Shift and R, or on a Mac hold Command and Shift and press R. On a phone, close the tab and open it again."],
+ ["If you make a mistake","Upload your backup copy the same way. The tool goes back to how it was. Nothing is lost, because you saved a copy first and GitHub keeps its own history too."]
+];
+var GHW=[
+ ["Repository","The tool's folder on GitHub. Also called a repo."],
+ ["Commit","GitHub's word for save. Clicking Commit changes saves your upload."],
+ ["Live address","The web address people use to open the tool."],
+ ["Upload","Sending a file from your computer to GitHub."],
+ ["Refresh","Reloading the page so it shows the newest version."]
+];
 var FIX=[
+ ["I cannot find the Add file button on GitHub","You may not be signed in, or you are on the wrong page. Sign in at github.com, open the tool's folder, and look near the top right of the file list. If it is still missing, you may not have access yet. Ask Mike."],
+ ["GitHub asks me to sign in or says Not found","A Not found page often means you are signed out or do not have access. Sign in first. Never type the GitHub login into Claude."],
+ ["Claude gave me code in the chat, not a file","Say: give me this as a downloadable file with the same name as the original. Do not copy and paste code into a file yourself."],
+ ["The downloaded file has a different name","Rename it to match the original before you upload. If the names differ, GitHub adds a second file and the live tool stays unchanged."],
  ["Claude changed more than I asked","Say: undo that, I asked for one change only. Attach the backup copy and repeat the request in one sentence. Ask for the plain words list of changes."],
  ["The page is blank after I uploaded","Upload your backup copy, same file name. Then ask Claude what went wrong, using the broken file."],
  ["The live address still shows the old version","Wait a minute and refresh hard. Check that the uploaded file has exactly the same name as the old one. A new name makes a second file instead of replacing the first."],
@@ -348,21 +386,32 @@ function tldr(text){return glass('<div class="kicker">TLDR</div><p class="lead">
 function stepCards(list,parent){list.forEach(function(s,i){parent.appendChild(glass('<h3>'+(i+1)+'. '+esc(s[0])+'</h3><p>'+esc(s[1])+'</p>','soft'))})}
 
 var view=document.getElementById("view");
+function tile(icon,label,sub,id,tint){
+  var a=el("button","app-item",'<div class="app-icon" style="--tint:'+tint+'"><span>'+icon+'</span></div><div class="app-label">'+esc(label)+'<span class="app-sub">'+esc(sub)+'</span></div>');
+  a.type="button";a.onclick=function(){go(id)};return a;
+}
 function home(){
   view.innerHTML="";
-  var h=el("div","hub-hero",'<h1 class="hero-headline">Learn the tools,<br><em>then change them.</em></h1><p class="hero-sub">Every tool is one file. Claude changes it. You check it and upload it.</p>');
-  view.appendChild(h);
-  var s1=el("button","back","New to Claude? Start with Claude 101 &rarr;");s1.type="button";s1.onclick=function(){go("c101")};view.appendChild(s1);
-  view.appendChild(tldr("To change a tool: save a copy, ask Claude for one change, test it, upload the file to GitHub with the same name, check the live address. That is the whole loop."));
-  view.appendChild(sec("The update loop"));
+  view.appendChild(el("div","hub-hero",'<h1 class="hero-headline">Your tools,<br><em>in your hands.</em></h1><p class="hero-sub">Learn each Morning Belle tool, and learn how to change it yourself with Claude.</p>'));
+  view.appendChild(tldr("Read the first two cards below once, about ten minutes. Then pick a tool and open its Use it lesson. Come back to Update it when you need to change something."));
+  view.appendChild(glass('<h3>What is this?</h3><p>Every tool we built, like the labor planner and the Menu Lab, is a web page. Using one takes a few minutes to learn. Changing one means asking Claude to make the edit, then replacing the old version on GitHub. Claude is the assistant that does the editing. GitHub is where the tools are stored. These pages teach both, one small step at a time.</p>'));
+  view.appendChild(sec("Start here"));
+  var g=el("div","app-grid");
+  g.appendChild(tile("💬","1. Claude 101","Read this first","c101","155,196,188"));
+  g.appendChild(tile("⬆️","2. GitHub 101","Get a file in and out","github","251,175,65"));
+  g.appendChild(tile("🧰","3. Pick a tool","Use it, then update it","tools","153,201,97"));
+  g.appendChild(tile("📊","Dashboards","KPI and Reviews","dashboards","255,222,92"));
+  g.appendChild(tile("📣","Marketing","Weekly posts with Clarabelle","t-marketing","255,222,92"));
+  g.appendChild(tile("🛟","Fix it","When something breaks","fix","252,130,109"));
+  view.appendChild(g);
+  view.appendChild(sec("Changing a tool, start to finish","lbl-leadership"));
+  view.appendChild(glass('<p>You will come back to this list every time you change a tool. You do not need to memorize it.</p>'));
   stepCards(LOOP,view);
   view.appendChild(sec("Five rules that keep us safe","lbl-coral"));
   var r=glass("");var ul=el("ul","rules");RULES.forEach(function(x){ul.appendChild(el("li",null,esc(x)))});r.appendChild(ul);view.appendChild(r);
-  view.appendChild(sec("Two prompts you will reuse","lbl-leadership"));
-  var p=glass('<p>Start every change with this one. Fill in the brackets.</p>');p.appendChild(pbox("Ask for one change",P_START));
+  view.appendChild(sec("Two prompts you will reuse","lbl-training"));
+  var p=glass('<p>A prompt is the message you send Claude. Start every change with this one. Fill in the brackets.</p>');p.appendChild(pbox("Ask for one change",P_START));
   p.appendChild(el("p",null,"<br>Before you upload, ask this."));p.appendChild(pbox("Check before upload",P_CHECK));view.appendChild(p);
-  view.appendChild(sec("Where each tool lives","lbl-training"));
-  var w=glass("");var g=el("div","where");TOOLS.forEach(function(t){g.appendChild(el("div",null,"<b>"+esc(t.name)+"</b>GitHub repo: "+esc(t.repo)))});w.appendChild(g);view.appendChild(w);
   footer();
 }
 
@@ -374,20 +423,48 @@ function c101(){
   stepCards(C101,view);
   view.appendChild(sec("Prompts to copy","lbl-leadership"));
   var p=glass("");C101P.forEach(function(x){p.appendChild(pbox(x[0],x[1]))});view.appendChild(p);
+  var n=el("button","back","Next: GitHub 101 &rarr;");n.type="button";n.onclick=function(){go("github")};view.appendChild(n);
+  footer();
+}
+
+function ghub(){
+  view.innerHTML="";
+  view.appendChild(el("div","hub-hero",'<h1 class="hero-headline">GitHub 101,<br><em>five clicks.</em></h1><p class="hero-sub">How to get a file out and put a new one in.</p>'));
+  view.appendChild(tldr("Download the file, let Claude change it, then drag the new file into the tool's folder on GitHub with the same name and click Commit changes."));
+  view.appendChild(glass('<h3>Open item before handover</h3><p>Mike confirms which GitHub account Shelby and Erica sign in with, and that they have access to every tool folder. Until then, the sign in step will not work for them.</p>',"warn"));
+  view.appendChild(sec("Step by step","lbl-training"));
+  stepCards(GH,view);
+  view.appendChild(sec("Words you will see","lbl-leadership"));
+  var w=glass("");var ul=el("ul","rules");GHW.forEach(function(x){ul.appendChild(el("li",null,"<b>"+esc(x[0])+".</b> "+esc(x[1])))});w.appendChild(ul);view.appendChild(w);
+  view.appendChild(sec("If you get lost","lbl-coral"));
+  var h=glass('<p>Take a screenshot of the GitHub page and attach it in Claude. Ask this.</p>');
+  h.appendChild(pbox("Ask Claude what to click","I am on the GitHub page for [tool name]. I want to [download the file / upload a new file]. This is a screenshot of what I see. What do I click next?"));
+  view.appendChild(h);
   var n=el("button","back","Next: pick a tool &rarr;");n.type="button";n.onclick=function(){go("tools")};view.appendChild(n);
   footer();
+}
+
+function dashboards(){
+  view.innerHTML="";
+  view.appendChild(el("div","hub-hero",'<h1 class="hero-headline">Dashboards,<br><em>read them, feed them.</em></h1><p class="hero-sub">The two pages that show how the restaurants are doing.</p>'));
+  view.appendChild(tldr("A dashboard is a page of numbers. You read it every week. Keeping it current means giving Claude the new reports so it can add the new week."));
+  view.appendChild(glass('<h3>Keep these inside leadership</h3><p>The KPI Dashboard is not public and never goes to guests or social media. Do not forward its numbers outside the leadership team.</p>',"warn"));
+  view.appendChild(sec("Dashboards","lbl-leadership"));
+  var g=el("div","app-grid");
+  TOOLS.filter(function(t){return t.group==="dash"}).forEach(function(t){var a=el("button","app-item",'<div class="app-icon" style="--tint:255,222,92"><span>'+t.icon+'</span></div><div class="app-label">'+esc(t.name)+'<span class="app-sub">'+esc(t.sub)+'</span></div>');a.type="button";a.onclick=function(){go("t-"+t.id)};g.appendChild(a)});
+  view.appendChild(g);footer();
 }
 function tools(){
   view.innerHTML="";
   view.appendChild(el("div","hub-hero",'<h1 class="hero-headline">Pick a tool,<br><em>learn it.</em></h1><p class="hero-sub">Each tool has a Use it lesson and an Update it lesson.</p>'));
   view.appendChild(sec("Tools"));
   var g=el("div","app-grid tint-tools");
-  TOOLS.forEach(function(t){var a=el("button","app-item",'<div class="app-icon"><span>'+t.icon+'</span></div><div class="app-label">'+esc(t.name)+'<span class="app-sub">'+esc(t.sub)+'</span></div>');a.type="button";a.onclick=function(){go("t-"+t.id)};g.appendChild(a)});
+  TOOLS.filter(function(t){return !t.group}).forEach(function(t){var a=el("button","app-item",'<div class="app-icon"><span>'+t.icon+'</span></div><div class="app-label">'+esc(t.name)+'<span class="app-sub">'+esc(t.sub)+'</span></div>');a.type="button";a.onclick=function(){go("t-"+t.id)};g.appendChild(a)});
   view.appendChild(g);footer();
 }
 function tool(t){
   view.innerHTML="";
-  var b=el("button","back","&larr; All tools");b.type="button";b.onclick=function(){go("tools")};view.appendChild(b);
+  var b=el("button","back",t.group?"&larr; Dashboards":"&larr; All tools");b.type="button";b.onclick=function(){go(t.group?"dashboards":"tools")};view.appendChild(b);
   view.appendChild(el("h1","tool-title",esc(t.name)));
   view.appendChild(el("div","tool-sub",esc(t.sub)));
   view.appendChild(tldr(t.tldr));
@@ -396,12 +473,12 @@ function tool(t){
   var body=el("div");view.appendChild(body);
   function show(w){
     bu.setAttribute("aria-pressed",w==="use");bp.setAttribute("aria-pressed",w==="update");body.innerHTML="";
-    if(w==="use"){stepCards(t.use,body);t.useNotes.forEach(function(n){body.appendChild(glass('<p>'+esc(n[1])+'</p>',n[0]==="warn"?"warn soft":"sun soft"))})}
+    if(w==="use"){stepCards(t.use,body);t.useNotes.forEach(function(n){body.appendChild(glass('<p>'+esc(n[1])+'</p>',n[0]==="warn"?"warn soft":"sun soft"))});if(t.usePrompts){body.appendChild(sec("Prompts to copy","lbl-leadership"));var up=glass("");t.usePrompts.forEach(function(p){up.appendChild(pbox(p[0],p[1]))});body.appendChild(up)}}
     else{
       stepCards(t.update,body);
       body.appendChild(sec("Prompts to copy","lbl-leadership"));
       var pc=glass("");t.prompts.forEach(function(p){pc.appendChild(pbox(p[0],p[1]))});body.appendChild(pc);
-      body.appendChild(glass('<h3>Test it before you upload</h3><p>'+esc(t.test)+'</p><p class="repo">Repo: <code>'+esc(t.repo)+'</code>. Then follow the loop on the Start page, steps six and seven.</p>',"soft"));
+      body.appendChild(t.norepo?glass('<h3>Check it before it goes out</h3><p>'+esc(t.test)+'</p>',"soft"):glass('<h3>Test it before you upload</h3><p>'+esc(t.test)+'</p><p class="repo">Repo: <code>'+esc(t.repo)+'</code>. Then follow the loop on the Start page, steps seven and eight.</p>',"soft"));
     }
   }
   bu.onclick=function(){show("use")};bp.onclick=function(){show("update")};show("use");footer();
@@ -418,14 +495,14 @@ function footer(){view.appendChild(el("div","hub-footer",'<strong>Morning Belle<
 
 var dock=document.getElementById("dock"),pill=dock.querySelector(".dock-pill"),dbtns=[].slice.call(dock.querySelectorAll("button"));
 function place(id){
-  var key=id.indexOf("t-")===0?"tools":id,a=dbtns.filter(function(b){return b.dataset.go===key})[0];
+  var tt=id.indexOf("t-")===0?TOOLS.filter(function(x){return "t-"+x.id===id})[0]:null,key=tt?(tt.group?"dashboards":"tools"):id,a=dbtns.filter(function(b){return b.dataset.go===key})[0];
   dbtns.forEach(function(b){if(b===a)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   if(a){pill.style.setProperty("--pill",a.dataset.c);pill.style.left=a.offsetLeft+"px";pill.style.width=a.offsetWidth+"px"}
 }
 function go(id,noPush){
   var tl=id.indexOf("t-")===0?TOOLS.filter(function(t){return "t-"+t.id===id})[0]:null;
   if(id.indexOf("t-")===0&&!tl)id="tools";
-  if(tl)tool(tl);else if(id==="tools")tools();else if(id==="c101")c101();else if(id==="fix")fix();else{id="start";home()}
+  if(tl)tool(tl);else if(id==="tools")tools();else if(id==="dashboards")dashboards();else if(id==="c101")c101();else if(id==="github")ghub();else if(id==="fix")fix();else{id="start";home()}
   place(id);window.scrollTo(0,0);
   if(!noPush){try{history.replaceState(null,"","#"+id)}catch(e){try{location.hash=id}catch(x){}}}
 }
