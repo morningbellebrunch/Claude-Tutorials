@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#e6ebdc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c2f36" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('mb-theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<title>Morning Belle | Tool Tutorials</title>
+<meta name="claude:search" content="Tutorial hub for Morning Belle managers in the same glass style as the Manager Hub. One tile per internal tool (People Tool, Menu Lab, Kitchen Book, Manager Hub, Catering Prep, Gardener's Guide), each opening a Use it lesson and an Update it lesson with copy and paste Claude prompts, plus the loop for changing a tool and uploading it to GitHub Pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mb-green:#99C961; --mb-yellow:#ffde5c; --mb-coral:#fc826d; --mb-teal:#3c5c68; --mb-amber:#fbaf41; --mb-sage:#9bc4bc;
+    --ink:rgba(28,48,58,0.95); --ink-soft:rgba(50,80,92,0.68); --ink-faint:rgba(60,92,104,0.46); --hairline:rgba(60,92,104,0.14);
+    --ease-spring:cubic-bezier(0.34,1.56,0.64,1); --ease-out:cubic-bezier(0.22,1,0.36,1); --ease-liquid:cubic-bezier(0.16,1.1,0.3,1);
+    --mx:50%; --my:30%;
+    --label:rgba(35,60,72,0.82); --label-shadow:0 1px 3px rgba(255,255,255,0.7);
+    --glass-blur:blur(7px) saturate(230%) brightness(1.1) contrast(1.06);
+    --glass-blur-lg:blur(22px) saturate(200%) brightness(1.1);
+    --header-glass:linear-gradient(180deg,rgba(255,255,255,0.62),rgba(255,255,255,0.22));
+    --dock-glass:linear-gradient(180deg,rgba(255,255,255,0.62),rgba(255,255,255,0.3));
+    --card-glass:linear-gradient(180deg,rgba(255,255,255,0.62),rgba(255,255,255,0.16));
+    --hero-em:linear-gradient(120deg,#5a8a2a,#3c5c68);
+    --surface:transparent; --tint-alpha:0.48; --tint-base:0.05;
+    --lens-rim:conic-gradient(from 205deg,rgba(255,255,255,1) 0%,rgba(255,255,255,0.95) 10%,rgba(155,196,188,0.6) 20%,rgba(60,92,104,0.26) 32%,rgba(60,92,104,0.3) 46%,rgba(153,201,97,0.45) 58%,rgba(255,255,255,0.8) 68%,rgba(255,222,92,0.45) 78%,rgba(255,255,255,1) 88%,rgba(255,255,255,1) 100%);
+    --glass-edge:inset 0 1.2px 0 rgba(255,255,255,1),inset 1px 0 0 rgba(255,255,255,0.46),inset -1px 0 0 rgba(255,255,255,0.46),inset 0 -16px 22px -14px rgba(255,255,255,0.85),0 18px 34px -18px rgba(30,56,64,0.6),0 2px 3px -2px rgba(30,56,64,0.3);
+  }
+  html[data-theme="dark"] {
+    --ink:rgba(238,246,248,0.96); --ink-soft:rgba(210,228,232,0.74); --ink-faint:rgba(200,220,226,0.5); --hairline:rgba(255,255,255,0.14);
+    --label:rgba(225,238,242,0.88); --label-shadow:0 1px 3px rgba(0,0,0,0.55);
+    --glass-blur:blur(7px) saturate(160%) brightness(0.92) contrast(1.05);
+    --glass-blur-lg:blur(22px) saturate(150%) brightness(0.9);
+    --header-glass:linear-gradient(180deg,rgba(13,28,34,0.74),rgba(13,28,34,0.46));
+    --dock-glass:linear-gradient(180deg,rgba(20,40,48,0.66),rgba(10,22,27,0.8));
+    --card-glass:linear-gradient(180deg,rgba(255,255,255,0.14),rgba(255,255,255,0.03));
+    --hero-em:linear-gradient(120deg,#b9e08a,#9bc4bc);
+    --surface:rgba(9,20,25,0.14); --tint-alpha:0.55; --tint-base:0.07;
+    --lens-rim:conic-gradient(from 205deg,rgba(255,255,255,0.55) 0%,rgba(255,255,255,0.45) 10%,rgba(155,196,188,0.35) 20%,rgba(0,0,0,0.25) 32%,rgba(0,0,0,0.3) 46%,rgba(153,201,97,0.3) 58%,rgba(255,255,255,0.35) 68%,rgba(255,222,92,0.25) 78%,rgba(255,255,255,0.55) 88%,rgba(255,255,255,0.55) 100%);
+    --glass-edge:inset 0 1.2px 0 rgba(255,255,255,0.48),inset 1px 0 0 rgba(255,255,255,0.22),inset -1px 0 0 rgba(255,255,255,0.22),inset 0 -16px 22px -14px rgba(255,255,255,0.28),0 18px 34px -18px rgba(0,0,0,0.78),0 2px 3px -2px rgba(0,0,0,0.5);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background-color:#e6ebdc;color-scheme:light}
+  html[data-theme="dark"]{background-color:#1c2f36;color-scheme:dark}
+  body{font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;color:var(--ink);position:relative;-webkit-font-smoothing:antialiased;background-color:#e6ebdc;isolation:isolate}
+  html[data-theme="dark"] body{background-color:#1c2f36}
+  ::selection{background:rgba(153,201,97,0.35)}
+  .bg-canvas{position:fixed;top:0;left:0;right:0;height:100lvh;z-index:-3;background:linear-gradient(175deg,#f3f5ec,#ecf0e4 58%,#e6ebdc)}
+  html[data-theme="dark"] .bg-canvas{background:linear-gradient(175deg,#2f4a54,#263e47 58%,#1c2f36)}
+  .bg-grain{position:fixed;top:0;left:0;right:0;height:100lvh;z-index:-1;pointer-events:none;opacity:0.5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.035'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  html[data-theme="dark"] .bg-grain{opacity:0.25}
+  .orb{position:fixed;border-radius:50%;z-index:-2;filter:blur(20px);will-change:top,left;background:radial-gradient(circle,rgba(255,255,255,0.95) 0 15%,rgba(255,255,255,0) 17%),repeating-conic-gradient(from 10deg,var(--cit) 0deg 41deg,rgba(255,255,255,0.88) 41deg 45deg)}
+  .cit1{--cit:#f08a2e;width:62vmin;height:62vmin;opacity:0.6;animation:roam1 17s ease-in-out infinite}
+  .cit2{--cit:#e8456b;width:52vmin;height:52vmin;opacity:0.58;animation:roam2 21s ease-in-out infinite}
+  .cit3{--cit:#8cc45e;width:60vmin;height:60vmin;opacity:0.6;animation:roam3 25s ease-in-out infinite}
+  html[data-theme="dark"] .cit1{opacity:0.34} html[data-theme="dark"] .cit2{opacity:0.32} html[data-theme="dark"] .cit3{opacity:0.34}
+  @keyframes roam1{0%,100%{top:calc(-3vh - 31vmin);left:calc(102vw - 31vmin)}33%{top:calc(2vh - 31vmin);left:calc(96vw - 31vmin)}66%{top:calc(6vh - 31vmin);left:calc(104vw - 31vmin)}}
+  @keyframes roam2{0%,100%{top:calc(52vh - 26vmin);left:calc(-4vw - 26vmin)}33%{top:calc(47vh - 26vmin);left:calc(2vw - 26vmin)}66%{top:calc(57vh - 26vmin);left:calc(-2vw - 26vmin)}}
+  @keyframes roam3{0%,100%{top:calc(102vh - 30vmin);left:calc(72vw - 30vmin)}33%{top:calc(97vh - 30vmin);left:calc(64vw - 30vmin)}66%{top:calc(105vh - 30vmin);left:calc(75vw - 30vmin)}}
+
+  .site-header{position:sticky;top:0;z-index:300;isolation:isolate;padding-top:env(safe-area-inset-top,0px)}
+  .site-header::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--header-glass);backdrop-filter:blur(28px) saturate(210%) brightness(1.12);-webkit-backdrop-filter:blur(28px) saturate(210%) brightness(1.12);box-shadow:inset 0 1px 1px rgba(255,255,255,0.95),0 6px 24px rgba(40,70,84,0.07);opacity:var(--hp,0)}
+  html[data-theme="dark"] .site-header::before{box-shadow:inset 0 1px 1px rgba(255,255,255,0.12),0 6px 24px rgba(0,0,0,0.35)}
+  .header-inner{max-width:860px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;gap:12px;height:58px}
+  .header-logo{width:26px;height:26px;flex-shrink:0;filter:drop-shadow(0 0 10px rgba(153,201,97,0.7))}
+  .header-logo svg{display:block;width:100%;height:100%}
+  .header-name{font-family:'Playfair Display',serif;font-size:17.5px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:0.015em}
+  .header-sub{font-size:9px;font-weight:600;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.22em;margin-top:1px}
+  .rainbow-bar{height:3px;background:linear-gradient(90deg,#99C961,#ffde5c,#fbaf41,#fc826d,#f46e3b,#3c5c68,#99C961,#ffde5c,#fbaf41,#fc826d,#f46e3b,#3c5c68,#99C961);background-size:200% 100%;animation:rainbowFlow 4s linear infinite;opacity:calc(0.25 + var(--hp,0)*0.75)}
+  @keyframes rainbowFlow{0%{background-position:0 0}100%{background-position:200% 0}}
+
+  .theme-switch{margin-left:auto;display:flex;align-items:center;min-height:44px;border:none;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .theme-track{position:relative;isolation:isolate;width:64px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 9px;color:var(--ink-faint);background:var(--card-glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
+  .theme-track svg{width:14px;height:14px;position:relative;z-index:1}
+  .theme-knob{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:999px;z-index:0;background:linear-gradient(170deg,rgba(255,255,255,0.95),rgba(255,255,255,0.55)),rgba(255,222,92,0.35);box-shadow:inset 0 1.5px 1px rgba(255,255,255,1),0 3px 8px rgba(40,70,84,0.22);transition:left 0.5s var(--ease-liquid)}
+  .theme-track .i-sun{color:#c9851c}
+  html[data-theme="dark"] .theme-track .i-sun{color:var(--ink-faint)} html[data-theme="dark"] .theme-track .i-moon{color:#dbe8ff}
+  html[data-theme="dark"] .theme-knob{left:35px;background:linear-gradient(170deg,rgba(255,255,255,0.28),rgba(255,255,255,0.06)),rgba(60,92,104,0.85)}
+  .theme-switch:focus-visible .theme-track{outline:2px solid var(--mb-teal);outline-offset:3px}
+
+  .page-wrap{max-width:860px;margin:0 auto;padding:1.25rem 1.25rem calc(120px + env(safe-area-inset-bottom,0px))}
+  .hub-hero{text-align:center;padding:2rem 1rem 1.4rem}
+  .hero-headline{font-family:'Playfair Display',serif;font-size:clamp(30px,5.2vw,46px);font-weight:600;line-height:1.12;letter-spacing:-0.01em;margin-bottom:0.55rem;text-shadow:0 2px 24px rgba(255,255,255,0.5)}
+  html[data-theme="dark"] .hero-headline{text-shadow:0 2px 20px rgba(0,0,0,0.4)}
+  .hero-headline em{font-style:italic;font-weight:500;background:var(--hero-em);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero-sub{font-size:13px;font-weight:500;color:var(--ink-soft);letter-spacing:0.03em}
+
+  .section-label{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.22em;color:var(--ink-faint);margin:2.1rem 0 1.2rem;scroll-margin-top:76px}
+  .section-label::before{content:'';width:6px;height:6px;border-radius:50%;flex-shrink:0;background:var(--mb-green);box-shadow:0 0 8px rgba(153,201,97,0.8)}
+  .section-label.lbl-leadership::before{background:var(--mb-yellow);box-shadow:0 0 8px rgba(255,222,92,0.95)}
+  .section-label.lbl-training::before{background:var(--mb-sage);box-shadow:0 0 8px rgba(155,196,188,0.9)}
+  .section-label.lbl-coral::before{background:var(--mb-coral);box-shadow:0 0 8px rgba(252,130,109,0.8)}
+  .section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--hairline),transparent)}
+
+  .app-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:1.6rem 0.75rem}
+  .app-item{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;color:inherit;background:none;border:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .app-icon{width:86px;height:86px;border-radius:22px;position:relative;display:flex;align-items:center;justify-content:center;font-size:35px;isolation:isolate;--tint:153,201,97;
+    transition:transform 0.42s var(--ease-liquid),border-radius 0.42s var(--ease-liquid);
+    background:linear-gradient(180deg,rgba(255,255,255,0.62),rgba(255,255,255,0.16)),radial-gradient(130% 80% at 50% 108%,rgba(var(--tint),var(--tint-alpha)) 0%,rgba(var(--tint),0) 78%),linear-gradient(rgba(var(--tint),var(--tint-base)),rgba(var(--tint),var(--tint-base))),var(--surface);
+    backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge)}
+  html[data-theme="dark"] .app-icon{background:linear-gradient(180deg,rgba(255,255,255,0.14),rgba(255,255,255,0.03)),radial-gradient(130% 80% at 50% 108%,rgba(var(--tint),var(--tint-alpha)) 0%,rgba(var(--tint),0) 78%),linear-gradient(rgba(var(--tint),var(--tint-base)),rgba(var(--tint),var(--tint-base))),var(--surface)}
+  .lens-rim::after,.app-icon::after,.glass::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:var(--lens-rim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0.85;pointer-events:none;z-index:4}
+  .app-icon::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120px 90px at var(--mx) var(--my),rgba(255,255,255,0.85) 0%,rgba(255,255,255,0.28) 24%,rgba(255,255,255,0) 62%);opacity:0;transition:opacity 0.3s ease;z-index:2;pointer-events:none}
+  html[data-theme="dark"] .app-icon::before{background:radial-gradient(120px 90px at var(--mx) var(--my),rgba(255,255,255,0.32) 0%,rgba(255,255,255,0) 62%)}
+  .app-item:hover .app-icon::before{opacity:1}
+  .app-item:hover .app-icon{transform:scale(1.1) translateY(-6px);border-radius:26px}
+  .app-item:active .app-icon{transform:scale(0.9) translateY(1px);border-radius:34px}
+  .app-item:focus-visible .app-icon{outline:2px solid var(--mb-teal);outline-offset:3px}
+  .app-icon span{position:relative;z-index:3;filter:drop-shadow(0 3px 7px rgba(40,70,84,0.28))}
+  .tint-tools .app-icon{--tint:153,201,97} .tint-leadership .app-icon{--tint:255,222,92} .tint-training .app-icon{--tint:155,196,188} .tint-coral .app-icon{--tint:252,130,109}
+  .app-label{font-size:11.5px;font-weight:600;color:var(--label);text-align:center;line-height:1.32;max-width:96px;letter-spacing:0.01em;text-shadow:var(--label-shadow)}
+  .app-sub{display:block;font-size:9.5px;font-weight:500;color:var(--ink-faint);text-shadow:none;margin-top:2px}
+
+  .glass{position:relative;isolation:isolate;border-radius:22px;padding:1.15rem 1.35rem;margin-bottom:0.9rem;background:var(--card-glass);backdrop-filter:blur(6px) saturate(220%) brightness(1.08);-webkit-backdrop-filter:blur(6px) saturate(220%) brightness(1.08);box-shadow:var(--glass-edge)}
+  html[data-theme="dark"] .glass{background:var(--card-glass),rgba(9,20,25,0.14)}
+  .glass::before{content:'';position:absolute;top:0;left:0;right:0;height:42%;background:linear-gradient(180deg,rgba(255,255,255,0.4),transparent);pointer-events:none;border-radius:inherit;z-index:0}
+  html[data-theme="dark"] .glass::before{background:linear-gradient(180deg,rgba(255,255,255,0.07),transparent)}
+  .glass > *{position:relative;z-index:1}
+  .glass h3{font-family:'Playfair Display',serif;font-size:17.5px;font-weight:600;color:var(--ink);margin-bottom:4px;line-height:1.25}
+  .glass p{font-size:13px;line-height:1.7;color:var(--ink-soft)}
+  .glass p + p{margin-top:0.5rem}
+  .glass.soft{border-radius:19px}
+  .glass.warn{background:linear-gradient(180deg,rgba(255,255,255,0.55),rgba(255,255,255,0.12)),rgba(252,130,109,0.16)}
+  html[data-theme="dark"] .glass.warn{background:linear-gradient(180deg,rgba(255,255,255,0.12),rgba(255,255,255,0.02)),rgba(252,130,109,0.18)}
+  .glass.sun{background:linear-gradient(180deg,rgba(255,255,255,0.55),rgba(255,255,255,0.12)),rgba(255,222,92,0.2)}
+  html[data-theme="dark"] .glass.sun{background:linear-gradient(180deg,rgba(255,255,255,0.12),rgba(255,255,255,0.02)),rgba(255,222,92,0.14)}
+  .lead{font-family:'Playfair Display',serif;font-style:italic;font-size:17px;line-height:1.55;color:var(--ink)}
+  .kicker{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.24em;color:rgba(90,138,42,0.85);margin-bottom:0.6rem}
+  html[data-theme="dark"] .kicker{color:#b9e08a}
+
+  .pbox{position:relative;margin-top:0.9rem;padding:0.95rem 1.05rem;border-radius:20px;background:rgba(153,201,97,0.2);box-shadow:inset 0 0 0 1px rgba(153,201,97,0.3)}
+  html[data-theme="dark"] .pbox{background:rgba(153,201,97,0.15);box-shadow:inset 0 0 0 1px rgba(153,201,97,0.24)}
+  .pbox-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:0.5rem}
+  .pbox-label{display:flex;align-items:center;gap:7px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.22em;color:var(--ink-soft)}
+  .pbox-label i{width:6px;height:6px;border-radius:50%;background:var(--mb-green);box-shadow:0 0 8px rgba(153,201,97,0.9)}
+  .pbox pre{white-space:pre-wrap;font-family:'DM Sans',sans-serif;font-size:13px;line-height:1.65;color:var(--ink)}
+  .copy{display:inline-flex;align-items:center;padding:5.5px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.6);cursor:pointer;font:inherit;font-size:10px;font-weight:700;letter-spacing:0.04em;color:var(--ink);background:linear-gradient(170deg,rgba(255,255,255,0.6),rgba(255,255,255,0.05)),rgba(60,92,104,0.08);box-shadow:0 1px 0 rgba(255,255,255,0.6) inset;transition:background 0.18s,color 0.18s,transform 0.18s}
+  html[data-theme="dark"] .copy{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.18);box-shadow:none}
+  .copy:hover{background:var(--mb-teal);color:#fff;transform:translateY(-1px)}
+  .copy:focus-visible,.pill:focus-visible{outline:2px solid var(--mb-teal);outline-offset:2px}
+
+  .pill-row{display:flex;gap:9px;margin:0 0 1.1rem}
+  .pill{flex:1;min-height:46px;border:none;cursor:pointer;border-radius:16px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:rgba(255,255,255,0.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.6),0 4px 14px rgba(40,70,84,0.12);transition:transform 0.2s var(--ease-spring)}
+  html[data-theme="dark"] .pill{background:rgba(255,255,255,0.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.16)}
+  .pill:active{transform:scale(0.96)}
+  .pill[aria-pressed="true"]{color:#fff;background:linear-gradient(150deg,#8dbf55,#5a8a2a);box-shadow:inset 0 1px 1px rgba(255,255,255,0.4),0 8px 20px rgba(90,138,42,0.34)}
+  html[data-theme="dark"] .pill[aria-pressed="true"]{color:#10231a;background:linear-gradient(150deg,#b9e08a,#8dbf55)}
+  .back{display:inline-flex;align-items:center;gap:6px;margin:0.4rem 0 0.2rem;padding:7px 14px;border-radius:999px;border:none;cursor:pointer;font:inherit;font-size:11px;font-weight:600;letter-spacing:0.04em;color:var(--ink-soft);background:rgba(255,255,255,0.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.6)}
+  html[data-theme="dark"] .back{background:rgba(255,255,255,0.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.16)}
+  .tool-title{font-family:'Playfair Display',serif;font-size:clamp(26px,4.4vw,36px);font-weight:600;line-height:1.15;margin:0.9rem 0 0.25rem}
+  .tool-sub{font-size:12px;color:var(--ink-faint);letter-spacing:0.04em;margin-bottom:1.1rem}
+  .repo{font-size:11px;color:var(--ink-faint);margin-top:0.8rem}
+  .repo code{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--ink-soft)}
+  .where{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0.7rem}
+  .where div{border-radius:16px;padding:0.8rem 0.95rem;background:rgba(255,255,255,0.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.45);font-size:12.5px;color:var(--ink-soft)}
+  html[data-theme="dark"] .where div{background:rgba(255,255,255,0.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.1)}
+  .where b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
+  ul.rules{list-style:none}
+  ul.rules li{font-size:13px;line-height:1.65;color:var(--ink-soft);padding:0.55rem 0;border-top:1px solid var(--hairline)}
+  ul.rules li:first-child{border-top:none;padding-top:0}
+  .hub-footer{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;text-align:center;padding:2.2rem 0 1rem;font-size:10.5px;font-weight:500;letter-spacing:0.04em;color:var(--ink-faint);border-top:1px solid var(--hairline);margin-top:2rem}
+  .hub-footer strong{font-family:'Playfair Display',serif;font-size:12px;font-weight:600;color:var(--mb-teal)}
+  html[data-theme="dark"] .hub-footer strong{color:var(--mb-sage)}
+  .hub-footer .dot{width:3px;height:3px;border-radius:50%;background:rgba(60,92,104,0.3)}
+  .foot-leaf{display:inline-block;width:12px;height:12px}.foot-leaf svg{width:100%;height:100%;display:block}
+
+  #dock{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:400;display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;isolation:isolate;background:var(--dock-glass);backdrop-filter:blur(20px) saturate(210%) brightness(1.08);-webkit-backdrop-filter:blur(20px) saturate(210%) brightness(1.08);box-shadow:var(--glass-edge)}
+  #dock::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.4px;background:var(--lens-rim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0.85;pointer-events:none}
+  .dock-pill{position:absolute;top:5px;bottom:5px;left:5px;width:0;border-radius:999px;z-index:0;background:linear-gradient(170deg,rgba(255,255,255,0.42),rgba(255,255,255,0.06)),rgba(var(--pill,153,201,97),0.24);box-shadow:inset 0 1.5px 1px rgba(255,255,255,1),inset 0 -8px 14px -6px rgba(var(--pill,153,201,97),0.55),0 6px 18px rgba(var(--pill,153,201,97),0.42);transition:left 0.5s var(--ease-liquid),width 0.5s var(--ease-liquid)}
+  html[data-theme="dark"] .dock-pill{background:linear-gradient(170deg,rgba(255,255,255,0.12),rgba(255,255,255,0.01)),rgba(var(--pill,153,201,97),0.26);box-shadow:inset 0 1.5px 1px rgba(255,255,255,0.3),0 6px 20px rgba(var(--pill,153,201,97),0.4)}
+  #dock button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:64px;min-height:50px;padding:0 8px;border:none;background:none;border-radius:999px;cursor:pointer;color:var(--ink-soft);font:inherit;font-size:10px;font-weight:600;text-shadow:var(--label-shadow);-webkit-tap-highlight-color:transparent}
+  #dock button svg{width:21px;height:21px}
+  #dock button[aria-current="page"]{color:var(--ink)}
+  #dock button:focus-visible{outline:2px solid var(--mb-teal);outline-offset:-2px}
+  @media (max-width:480px){.app-grid{grid-template-columns:repeat(3,1fr);gap:1.3rem 0.5rem}.app-icon{width:74px;height:74px;font-size:29px;border-radius:21px}.glass{padding:1.05rem 1.1rem}#dock button{min-width:56px}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="leaf" viewBox="0 0 200 200"><path fill="#99C961" d="M85.64 200.08 C76.47 198.96 68.17 195.93 56.22 189.34 C44.12 182.67 34.99 178.86 24.97 176.30 C23.33 175.88 21.73 175.53 21.43 175.53 C21.13 175.53 20.82 175.43 20.74 175.31 C20.44 174.82 28.71 164.63 33.62 159.43 C42.27 150.26 49.74 144.21 57.30 140.24 C66.87 135.23 77.84 133.52 88.89 135.32 C98.17 136.83 107.73 140.88 116.23 146.90 C121.09 150.35 125.52 154.39 133.20 162.40 C136.14 165.46 137.36 166.34 139.66 167.05 C143.41 168.21 145.25 167.26 144.85 164.37 C144.66 162.99 143.33 160.55 142.03 159.20 C140.77 157.88 138.84 156.68 132.21 153.06 C125.83 149.58 122.63 147.63 118.38 144.61 C105.77 135.66 94.31 122.15 87.52 108.24 C80.90 94.68 79.24 81.44 82.04 64.54 C83.27 57.07 85.24 48.80 87.16 43.04 C91.88 28.85 100.71 14.54 111.83 3.06 C113.47 1.38 114.89 -0.00 114.99 -0.00 C115.10 -0.00 115.93 1.41 116.84 3.14 C117.75 4.87 118.70 6.59 118.95 6.95 C119.19 7.32 120.25 8.91 121.29 10.49 C125.60 17.03 133.31 26.65 140.81 34.83 C145.63 40.09 147.64 42.35 151.06 46.32 C161.95 58.98 169.34 69.40 172.41 76.39 C177.12 87.16 177.54 97.69 173.77 111.11 C171.24 120.13 169.02 125.11 162.12 137.20 C158.81 143.00 156.65 147.17 155.57 149.83 C153.52 154.87 153.06 159.39 154.27 162.76 C155.95 167.49 159.80 172.71 166.54 179.40 C169.87 182.71 175.49 187.71 178.33 189.89 C179.04 190.44 179.63 190.97 179.64 191.07 C179.65 191.18 174.54 191.26 168.30 191.26 L156.95 191.26 L155.81 188.99 C155.18 187.74 154.06 185.81 153.32 184.68 C148.89 177.98 144.31 174.78 139.16 174.78 C137.17 174.79 133.65 175.61 132.62 176.32 C132.19 176.62 130.15 178.51 128.09 180.52 C123.07 185.41 117.38 190.02 111.99 193.55 C105.13 198.04 97.65 200.29 89.92 200.21 C87.98 200.19 86.05 200.13 85.64 200.08 Z"/></symbol></svg>
+<div class="bg-canvas"></div>
+<div class="orb cit1"></div><div class="orb cit2"></div><div class="orb cit3"></div>
+<div class="bg-grain"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-logo" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#leaf"/></svg></div>
+    <div><div class="header-name">Morning Belle</div><div class="header-sub">Tool Tutorials</div></div>
+    <button class="theme-switch" id="themeSwitch" type="button" aria-label="Dark mode" aria-pressed="false">
+      <span class="theme-track"><span class="theme-knob" aria-hidden="true"></span>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </span>
+    </button>
+  </div>
+  <div class="rainbow-bar"></div>
+</header>
+
+<div class="page-wrap" id="view"></div>
+
+<nav id="dock" aria-label="Tutorial sections">
+  <span class="dock-pill" aria-hidden="true"></span>
+  <button type="button" data-go="start" data-c="153,201,97"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>Start</button>
+  <button type="button" data-go="tools" data-c="255,222,92"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>Tools</button>
+  <button type="button" data-go="fix" data-c="252,130,109"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>Fix it</button>
+  <button type="button" data-go="c101" data-c="155,196,188"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg>Claude 101</button>
+</nav>
+
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('themeSwitch');
+  function apply(t){root.setAttribute('data-theme',t);btn.setAttribute('aria-pressed',t==='dark'?'true':'false')}
+  apply(root.getAttribute('data-theme')||'light');
+  btn.addEventListener('click',function(){var t=root.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem('mb-theme',t)}catch(e){}apply(t)});
+  window.addEventListener('scroll',function(){root.style.setProperty('--hp',Math.min(Math.max(window.scrollY/140,0),1).toFixed(3))},{passive:true});
+})();
+
+var P_START="I am attaching [tool file name]. Change only this one thing: [describe it, and say where it is on the screen]. Keep everything else exactly the same. Do not rebuild the page. When you are done, tell me in plain words what you changed and give me the new file.";
+var P_CHECK="Before I upload this, list every place you changed in the file, in plain words, and tell me one thing I should click to confirm nothing else broke.";
+var LOOP=[
+ ["Save a copy first","Download the current file from GitHub or your folder. Rename the copy with today's date, like People Tool 2026 12 10 backup. If anything goes wrong, this copy is your undo."],
+ ["Open the right Claude project","Start a new chat inside the project for that area. The project already holds our rules, so Claude knows the brand."],
+ ["Attach the file, ask for one change","Name the exact thing and where you see it on screen. One change per request. Small asks come back right."],
+ ["Make Claude explain what it changed","Ask for a plain words list of every change. If the list is longer than what you asked for, say: undo that, make only the one change."],
+ ["Test it on your own screen","Open the new file in your browser. Check the thing you changed, then check one thing you did not touch."],
+ ["Upload it to GitHub, same file name","Open the tool's repository, choose Add file, then Upload files, drop the new file, keep the exact same name, and commit."],
+ ["Check the live address","Wait about a minute, then refresh hard. Open it on your phone too. Still the old version? Wait another minute."]
+];
+var RULES=[
+ "One change per request. Then test. Then the next change.",
+ "Never paste a password, PIN or login into Claude. Type those only into the tool itself.",
+ "Never edit the glass and jelly code blocks, and never add blur to fix a hard to read spot. Ask Claude to copy the starter file's look.",
+ "Keep the leaf on every tool. Say restaurants, never stores. Say Gardeners. Use the 🌱 only.",
+ "If Claude starts rewriting the whole page, stop it. Say: smaller change, same file."
+];
+var TOOLS=[
+ {id:"people",name:"People Tool",icon:"🧑‍🌾",sub:"Labor, schedule, staffing",repo:"People-Labor-Guide",
+  tldr:"People Tool plans each week's labor hours against target. To change wages, roles, targets or the PIN, give Claude the file and one change.",
+  use:[["Open it on Monday","The tool opens on the upcoming Monday. Pick your restaurant. Weeks run Monday to Sunday and each week saves by itself."],["Fill the yellow outlined cells","Yellow outlines mark where you type. Enter projected sales for each day. The tool turns sales into hours by role and compares them to the target."],["Read the gaps","If hours run over, the tool takes the gap out of Supervisor first, then Cook. Green means on target, yellow means close, coral means off."],["Use the other two pages","Schedule review checks the posted schedule against the plan. Staffing shows who covers what. The look ahead shows last year's sales for the next four weeks."],["Export what you need","CSV for a spreadsheet, Print for the wall, and the one page summary PDF for your DM."]],
+  useNotes:[["warn","Your numbers save on that one device, for that one week. A new phone or laptop starts empty. Export a CSV if you need a copy somewhere else."],["sun","The manager line sits behind a PIN. If it asks for one, that is on purpose."]],
+  update:[["Change a wage, a role or a target","Wages, role percentages and each restaurant's target sit in one list near the top of the file. Claude can find them by name."],["Add or remove a team member","Each restaurant has a staff list in that same block."],["Change the PIN","The PIN is stored as a code, not as the number. Do not give Claude the real PIN. Ask it to build a tiny page that turns a PIN into a code on your own screen. You paste only the code back."]],
+  prompts:[["Change a wage","I am attaching the People Tool file. Change the Server average wage at [restaurant] from [old] to [new]. Change only that number. Tell me which line you changed."],["Change a target","I am attaching the People Tool file. Change the labor target for [restaurant] from [old] to [new]. Nothing else. Show me the line before and after."],["Change the PIN safely","I am attaching the People Tool file. I need to change the PIN on the manager line. Do not ask me for the PIN. Build me a small separate page that turns a PIN into the code the tool stores, so I can type the PIN on my own screen and paste only the code back to you. Then replace the stored code in the file."]],
+  test:"Open the file, pick the restaurant you changed, and confirm the new number shows. Then switch weeks and confirm your old entries are still there."},
+ {id:"menulab",name:"Menu Lab",icon:"🧪",sub:"Ideas, kitchen, pantry, trends",repo:"[ask Mike to confirm the repo name]",
+  tldr:"Menu Lab builds three menu ideas at a time from our own pantry. The pantry list has to match the current print menu, so refreshing it is the first update to learn.",
+  use:[["Set the Lab","Pick a format, a trend, a season and how bold to be. Tap Spin and you get three ideas."],["Keep what you like","Tap an ingredient to lock it into the next spin. Respin swaps one idea and keeps the other two."],["Save to the Kitchen","Tap Save on an idea. In the Kitchen tab, move it from testing to tasting, and download the test packet or the taste packet as a PDF."],["Search the Pantry","The Pantry tab lists every ingredient, how many menu items use it, and where. Search it, filter by Kitchen or Bar, or copy it as a CSV."],["Read Trends","Trends shows what is rising and what is cooling, one line each. Tap to open."]],
+  useNotes:[["warn","Saved ideas live on that device only. Download the packet if you need to share it."],["sun","The Pantry page shows a source line at the top. It tells you which menu the data was built from."]],
+  update:[["Refresh the pantry from the current menu","The ingredient data sits in one block at the bottom of the file, with each menu item and its ingredients. When the print menu changes, give Claude the new menu and ask it to update that block."],["Add a recipe for a new prep item","New items have a short recipe line. Claude can add one in the same style."],["Edit trends or flavor ideas","Trend lines and flavor stories are plain text. Claude can reword or add one."]],
+  prompts:[["Update from the new menu","I am attaching the Menu Lab file and the current print menu, rev [number]. Update the pantry data so every menu item and its ingredients match the new menu. Add anything new, remove anything that is gone, and update the source line. Then list what you added and removed."],["Add a prep recipe","I am attaching the Menu Lab file. Add a prep recipe for [item name] in the same style as the other prep lines. Here is the recipe: [paste it]. Change nothing else."],["Add a trend","I am attaching the Menu Lab file. Add one trend called [name] with this one line summary: [text]. Put it with the other trends and change nothing else."]],
+  test:"Open the Pantry tab and check that the source line shows the new menu. Search for one item you added. Then spin the Lab once to confirm it still works."},
+ {id:"kitchen",name:"Kitchen Book",icon:"📖",sub:"Recipes and builds, locked",repo:"[ask Mike to confirm the repo name]",
+  tldr:"The Kitchen Book is locked on purpose. The file on GitHub is scrambled, so Claude cannot edit it directly. Changes go into the unlocked working copy, then the book is locked again.",
+  use:[["Open and unlock","Open the Kitchen Book address and type the password. If it says Wrong password, retype it slowly. The page has no reset."],["Find the recipe","Use search or the sections. Open the recipe you need."],["Set the yield","Recipes scale. Change the yield and the amounts update to match."],["Use it on the line","Chef owns the recipes. The Kitchen Book is where the team reads the current version."]],
+  useNotes:[["sun","Share the password in person or through the team's password manager. Never type it into a Claude chat."]],
+  update:[["Know why this one is different","The locked file holds the recipes in scrambled form. If you give Claude that file, it sees only the password screen. It cannot add a recipe to it."],["Edit the unlocked working copy","Changes are made in the readable version of the book. That copy must live somewhere safe and private, not in the public repository."],["Lock it again and upload","After the change, the book is locked with the password and uploaded to GitHub under the same file name."]],
+  prompts:[["Add or change a recipe in the working copy","I am attaching the unlocked working copy of the Kitchen Book. Add a recipe called [name], yield [amount], with these ingredients and steps: [paste from Chef]. Match the format of the other recipes. Leave Blue Porch content out. Change nothing else."],["Ask for the lock step","I changed the working copy of the Kitchen Book. Walk me through locking it again with our password, without me typing the password into this chat, and then uploading it to GitHub with the same file name."]],
+  test:"Open the live Kitchen Book, unlock it, and search for the recipe you changed. Check the yield scaling on it.",
+  open:"Before handover, Mike names where the unlocked working copy is kept and who holds the password, and confirms the lock step so Shelby and Erica can run it without him."},
+ {id:"hub",name:"Manager Hub",icon:"🧩",sub:"The front door to every tool",repo:"[ask Mike to confirm the repo name]",
+  tldr:"The Hub is a page of tiles that open each tool. Adding a tool means adding one tile. The Pre Shift popup reads its own short list, which you can edit too.",
+  use:[["Start here every day","Open the Hub and pick the tool. Tiles are grouped: Tools, Leadership Development, Training, Local Restaurant Marketing, Meritage Resources and Team Voice."],["Use the dock","The bar at the bottom jumps between sections."],["Read the Pre Shift popup","Once a day it shows one focus from the Gardener's Guide, a 1% Better prompt and a Recognition prompt. Copy it, or tap for a different focus."],["Switch light and dark","Use the switch in the header. The Hub remembers your choice."]],
+  useNotes:[["sun","A tile marked Coming soon is not live yet. It is a placeholder."]],
+  update:[["Add a tile","A tile is one link with an icon and a label. Give Claude the name, the web address and the section."],["Remove or hide a tile","Claude can delete it, or turn it into a Coming soon tile until the tool is ready."],["Edit the Pre Shift list","Each focus has a chapter tag, a title, a quote, a 1% Better line and a Recognition line. Add, reword or remove entries."],["Fix a broken link","If a tool moves to a new address, change the link on its tile."]],
+  prompts:[["Add a tool tile","I am attaching the Manager Hub file. Add a new tile in the [section name] section called [label], linking to [web address], with a [emoji] icon. Match the other tiles. Change nothing else."],["Add a Pre Shift focus","I am attaching the Manager Hub file. Add one more entry to the Pre Shift list. Chapter: [chapter]. Title: [title]. Quote: [quote]. 1% Better: [line]. Recognition: [line]. Use the same format as the others and change nothing else."],["Mark a tile Coming soon","I am attaching the Manager Hub file. Turn the [label] tile into a Coming soon tile. Change nothing else."]],
+  test:"Open the Hub, find the tile, and tap it. Confirm it opens the right page. Open the Pre Shift popup and confirm it still shows."},
+ {id:"catering",name:"Catering Prep",icon:"🍱",sub:"Pull lists for catering orders",repo:"Catering-Prep",
+  tldr:"Catering Prep turns a catering order into one prep list of ingredients, containers and utensils. Each menu item is a short entry that Claude can add or change.",
+  use:[["Open the tool","Live address: morningbellebrunch.github.io/Catering-Prep"],["Build the order","Choose items and quantities from the categories, like Handheld, Pastry, Sides and Gardener's."],["Read the prep list","You get the ingredients, the containers and the utensils for the whole order, with amounts."],["Check the notes","Choices like making it a wrap or adding something stay as notes on the item."]],
+  useNotes:[["sun","Catering sales feed the Leaf Race. Name the order exactly as it rings in Toast."]],
+  update:[["Add a menu item","Each item has an id, a name, a category, its ingredients with amounts, the containers and the utensils. Give Claude the recipe or the build and it writes the entry."],["Change an amount","Change a quantity or unit on one line, like ounces of gravy per tray."],["Rename or retire an item","Claude can rename it or remove it. Remove it only when the menu no longer has it."]],
+  prompts:[["Add a catering item","I am attaching the Catering Prep file. Add a new item called [name] in the [category] category. Ingredients: [list with amounts]. Container: [container]. Utensils: [list]. Match the format of the other items in that category. Change nothing else."],["Change an amount","I am attaching the Catering Prep file. For [item name], change [ingredient] from [old amount] to [new amount]. Change only that."]],
+  test:"Open the tool, add your new or changed item to an order, and confirm the ingredient, container and utensil lines look right."},
+ {id:"guide",name:"Gardener's Guide",icon:"📗",sub:"Our brand and standards",repo:"Gardeners-Guide",
+  tldr:"The Gardener's Guide is the written standard for how we run a shift. Edits are mostly wording. If you rename a chapter or heading, the Hub's Pre Shift list needs the same change.",
+  use:[["Open the guide","Use the Gardeners-Guide address from the Hub. Chapters sit behind the pager at the bottom."],["Read by chapter","Each chapter ends with a Next button. Roots covers the brand. Cultivate covers what leadership provides and what we ask of each Gardener."],["Use the daily three questions","Every shift: is the plate perfect, does this guest feel they belong, am I showing up warm and excellent."],["Use the almanac checklist","The closing page lists the standards for every shift, like daily line checks and pre shifts."]],
+  useNotes:[["sun","The Hub's Pre Shift popup quotes this guide. Keep the two in step."]],
+  update:[["Reword a section","Point at the exact paragraph on screen. Claude will find it and change only that text."],["Add or remove a checklist line","The closing almanac is a list. One line is one standard."],["Keep the Hub in step","If you rename a chapter or a heading, ask Claude to update the Pre Shift list in the Hub as a second request."]],
+  prompts:[["Reword a paragraph","I am attaching the Gardener's Guide file. In the chapter [name], change the paragraph that starts with [first words] to say: [new text]. Change only that paragraph."],["Add a checklist line","I am attaching the Gardener's Guide file. Add one line to the closing almanac checklist: [standard]. Put it [where]. Change nothing else."]],
+  test:"Open the guide, go to the chapter you changed, and read it once on your phone. Confirm the Next button still works."},
+ {id:"weekly",name:"Weekly Dashboard",icon:"📊",sub:"The week in numbers",repo:"[ask Mike to confirm the repo name]",
+  tldr:"The Weekly Dashboard is the Monday flash: one summary page, the full dashboard, month to date, the Leaf Race and trends. A new week means giving Claude the Toast reports and asking it to add that week's numbers.",
+  use:[["Pick the restaurant and the week","The two menus at the top set what you see. Summary is the week on one page. Dashboard shows every restaurant and every number for that week."],["Read the colors","Green is on or better than target. Yellow is off by 1% or less. Red is off by more than 1%. Two yellows in a row on the same line turns red."],["Use Month to date and Trends","Month to date builds the period week by week. Trends shows running totals for sales, contribution, prime, labor and COGS against target or last year."],["Check the Leaf Race","This tab shows catering and events standings for the month and the goal for each restaurant."],["Export what you need","Export PDF prints the page you are on. Export package puts Summary, Dashboard and Month to date in one PDF, in that order."]],
+  useNotes:[["warn","This dashboard is not public and never goes to guests or social media. Do not forward the numbers outside the leadership team. Manager pay is inside total labor and is never shown on its own."],["sun","Every Monday the Summary page is the one to send up. Run the Monday flash prompt in the Ops and Numbers project to build it."]],
+  update:[["Know what a week is made of","Each week is a block of numbers, one row per restaurant, plus a few written takeaways for the Summary page. The sources are the Toast Sales Summary, the Toast Labor Summary, the labor targets from People Tool, and COGS from DataCentral."],["Add the new week","Give Claude the reports for the new week and the dashboard file. Ask it to add one week and leave every earlier week alone. Non inventory weeks carry the last COGS forward, and the page notes that."],["Fix a number after the fact","If a Toast figure was wrong or COGS arrives late, tell Claude the restaurant, the week and the new number. It changes that one value."],["Update the Leaf Race","At the start of each month, give Claude the new goal and the Product Mix for the Catering and Events menu."]],
+  prompts:[["Add a new week","I am attaching the Weekly Dashboard file and these reports for [week and period]: Toast Sales Summary, Toast Labor Summary, and the labor targets from People Tool. COGS is [attached or carried from last week]. Add this one week to the dashboard for every restaurant. Write three to four takeaways for the Summary page. Do not change any earlier week. Never show manager salaries. Tell me every number you entered so I can check it against Toast."],["Correct one number","I am attaching the Weekly Dashboard file. For [restaurant] in [week], change [the number] from [old] to [new]. Change only that value and tell me which totals move because of it."],["Update the Leaf Race","I am attaching the Weekly Dashboard file and the Product Mix for the Catering and Events menu, month to date. The goal is [amount] per restaurant. Update the Leaf Race standings and the goal, and change nothing else."]],
+  test:"Pick the new week and each restaurant. Check sales and labor against the Toast reports you used. Then open Trends and confirm the line extends by one week and earlier weeks look the same. Export the package PDF once."},
+ {id:"reviews",name:"Reviews Dashboard",icon:"⭐",sub:"Google, Yelp and Toast Local",repo:"[ask Mike to confirm the repo name]",
+  tldr:"The Reviews Dashboard gathers Google, Yelp and Toast Local reviews in one place so the GMs can reply fast and Erica can spot patterns. Before you change it, have Claude read the file and explain how it gets its reviews.",
+  use:[["Open it each morning","Check for new reviews at each restaurant. Negative reviews get a reply within 24 hours."],["Sort by restaurant","Look at East Beltline, Breton and Standale one at a time. Standale has the fewest reviews, so every new one counts."],["Send what you find to Poppy","Copy a review into the Guest Experience project and ask for a reply. Use the Reply to a review prompt from that project's Start Here card."],["Run the Monday digest","Paste the week's reviews into the same project and ask for the weekly digest. If the same complaint shows up at two restaurants, it is a system issue, so tell Shelby."]],
+  useNotes:[["warn","Anything that mentions a safety issue or an injury does not get a public reply. Send it to Shelby the same day."],["sun","The weekly numbers on the Weekly Dashboard carry each restaurant's star average and review count, so the two tools should tell the same story."]],
+  update:[["Start with a plain words tour","Give Claude the file and ask it to explain where the reviews come from, what is typed in by hand and what updates itself. Do this before any change."],["Change what it shows","Add or remove a restaurant, change the order, or change how a number is labeled. Ask for one change at a time."],["Fix a feed that stopped","If one source stops showing new reviews, tell Claude which source and when you last saw a new review. It can look for the cause in the file."]],
+  prompts:[["Explain the file first","I am attaching the Reviews Dashboard file. Explain in plain words where the reviews come from, which parts update by themselves and which parts I have to update by hand. Do not change anything yet."],["Add or change a restaurant","I am attaching the Reviews Dashboard file. [Add / Remove / Rename] the restaurant [name]. Match how the other restaurants are shown. Change nothing else."],["Fix a stopped source","I am attaching the Reviews Dashboard file. New [Google / Yelp / Toast Local] reviews stopped showing on [date]. Find out why, explain it in plain words, and tell me what I need to do before you change anything."]],
+  test:"Open the dashboard, check each restaurant, and compare the newest review shown against the newest review on the source site. Then confirm the other two sources look the same as before.",
+  open:"Before handover, Mike confirms whether the dashboard and the daily review search keep running after he leaves, who has admin access, and the repo name."}
+];
+
+var C101=[
+ ["What Claude is","Claude is an assistant you talk to in plain words. It reads what you give it, writes, builds web pages like our tools, and explains its work. It does not know our restaurants until you tell it, which is why we use Projects."],
+ ["Use the project, not a blank chat","A project is a folder that holds our rules and files for one area, like Ops and Numbers or Training. Open the right project first and Claude already knows the brand, the words we use and what to avoid. Each person has their own seat in the Meritage Claude account."],
+ ["Start every project with its Start Here card","Each project has a Start Here card with the prompts we use most. Copy one, fill in the brackets, and send it. You do not need to invent the wording."],
+ ["Give Claude what it needs","Attach the file or paste the report. Say what you want, who it is for, and what done looks like. Claude cannot see your screen, so describe it."],
+ ["Ask one thing at a time","Short, specific asks get better answers. If the job is big, break it into steps and check each one before the next."],
+ ["Let Claude ask you first","When the job is fuzzy, tell Claude to ask before it starts. It will ask the questions that matter and then do the work once."],
+ ["Check the work","Claude can be wrong, and it can sound sure when it is. Check every number against the source, every name against the roster, and every price against the current menu before anything goes out."],
+ ["Keep private things private","Never paste a password, PIN, login, card number or anything personal about a Gardener. Do not paste manager pay. If you are unsure, ask Claude to scan your message for anything private before you send it."],
+ ["Keep the chat tidy","One chat per job. Start a new chat for a new topic. Long chats get slower and Claude can lose the early details, so paste the key facts again if a chat runs long."]
+];
+var C101P=[
+ ["A good first ask","I need [what you want]. It is for [who will use it]. Here is what I have: [attach or paste]. Done looks like [describe the result]. Ask me one question first if anything is unclear."],
+ ["Make Claude check itself","Check your answer against the file I gave you. List anything you were not sure about, and anything you guessed."],
+ ["Ask for a shorter answer","Give me the TLDR in two sentences. Then wait. I will ask for more if I need it."],
+ ["Ask Claude to teach you","Explain this like I run restaurants and have never written code. Use one example from a restaurant."]
+];
+var FIX=[
+ ["Claude changed more than I asked","Say: undo that, I asked for one change only. Attach the backup copy and repeat the request in one sentence. Ask for the plain words list of changes."],
+ ["The page is blank after I uploaded","Upload your backup copy, same file name. Then ask Claude what went wrong, using the broken file."],
+ ["The live address still shows the old version","Wait a minute and refresh hard. Check that the uploaded file has exactly the same name as the old one. A new name makes a second file instead of replacing the first."],
+ ["My saved numbers or ideas are gone","People Tool and Menu Lab save on one device in one browser. A different phone, a cleared browser or a private window starts empty. Export before you switch."],
+ ["Claude says it cannot open the file","The Kitchen Book is locked on purpose, so use the working copy. For other files, check that the attachment finished uploading."],
+ ["I am not sure it is safe to share this","Ask Claude: does this file or my message contain a password, a PIN or a financial number? If yes, take it out first."]
+];
+
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function glass(h,cls){return el("div","glass "+(cls||""),h)}
+function sec(t,cls){return el("div","section-label "+(cls||""),esc(t))}
+function pbox(label,text){
+  var b=el("div","pbox");
+  b.innerHTML='<div class="pbox-top"><span class="pbox-label"><i></i>'+esc(label)+'</span><button class="copy" type="button">Copy</button></div><pre>'+esc(text)+'</pre>';
+  b.querySelector("button").onclick=function(e){
+    var btn=e.currentTarget;function done(m){btn.textContent=m;setTimeout(function(){btn.textContent="Copy"},1600)}
+    function pick(){try{var r=document.createRange();r.selectNodeContents(b.querySelector("pre"));var s=getSelection();s.removeAllRanges();s.addRange(r)}catch(x){}}
+    try{navigator.clipboard.writeText(text).then(function(){done("Copied")},function(){pick();done("Select and copy")})}catch(x){pick();done("Select and copy")}
+  };
+  return b;
+}
+function tldr(text){return glass('<div class="kicker">TLDR</div><p class="lead">'+esc(text)+'</p>')}
+function stepCards(list,parent){list.forEach(function(s,i){parent.appendChild(glass('<h3>'+(i+1)+'. '+esc(s[0])+'</h3><p>'+esc(s[1])+'</p>','soft'))})}
+
+var view=document.getElementById("view");
+function home(){
+  view.innerHTML="";
+  var h=el("div","hub-hero",'<h1 class="hero-headline">Learn the tools,<br><em>then change them.</em></h1><p class="hero-sub">Every tool is one file. Claude changes it. You check it and upload it.</p>');
+  view.appendChild(h);
+  var s1=el("button","back","New to Claude? Start with Claude 101 &rarr;");s1.type="button";s1.onclick=function(){go("c101")};view.appendChild(s1);
+  view.appendChild(tldr("To change a tool: save a copy, ask Claude for one change, test it, upload the file to GitHub with the same name, check the live address. That is the whole loop."));
+  view.appendChild(sec("The update loop"));
+  stepCards(LOOP,view);
+  view.appendChild(sec("Five rules that keep us safe","lbl-coral"));
+  var r=glass("");var ul=el("ul","rules");RULES.forEach(function(x){ul.appendChild(el("li",null,esc(x)))});r.appendChild(ul);view.appendChild(r);
+  view.appendChild(sec("Two prompts you will reuse","lbl-leadership"));
+  var p=glass('<p>Start every change with this one. Fill in the brackets.</p>');p.appendChild(pbox("Ask for one change",P_START));
+  p.appendChild(el("p",null,"<br>Before you upload, ask this."));p.appendChild(pbox("Check before upload",P_CHECK));view.appendChild(p);
+  view.appendChild(sec("Where each tool lives","lbl-training"));
+  var w=glass("");var g=el("div","where");TOOLS.forEach(function(t){g.appendChild(el("div",null,"<b>"+esc(t.name)+"</b>GitHub repo: "+esc(t.repo)))});w.appendChild(g);view.appendChild(w);
+  footer();
+}
+
+function c101(){
+  view.innerHTML="";
+  view.appendChild(el("div","hub-hero",'<h1 class="hero-headline">Claude 101,<br><em>the short version.</em></h1><p class="hero-sub">Read this once before you use any tool lesson.</p>'));
+  view.appendChild(tldr("Open the right project, give Claude what it needs, ask for one thing at a time, and check the numbers before anything goes out."));
+  view.appendChild(sec("How to work with Claude","lbl-training"));
+  stepCards(C101,view);
+  view.appendChild(sec("Prompts to copy","lbl-leadership"));
+  var p=glass("");C101P.forEach(function(x){p.appendChild(pbox(x[0],x[1]))});view.appendChild(p);
+  var n=el("button","back","Next: pick a tool &rarr;");n.type="button";n.onclick=function(){go("tools")};view.appendChild(n);
+  footer();
+}
+function tools(){
+  view.innerHTML="";
+  view.appendChild(el("div","hub-hero",'<h1 class="hero-headline">Pick a tool,<br><em>learn it.</em></h1><p class="hero-sub">Each tool has a Use it lesson and an Update it lesson.</p>'));
+  view.appendChild(sec("Tools"));
+  var g=el("div","app-grid tint-tools");
+  TOOLS.forEach(function(t){var a=el("button","app-item",'<div class="app-icon"><span>'+t.icon+'</span></div><div class="app-label">'+esc(t.name)+'<span class="app-sub">'+esc(t.sub)+'</span></div>');a.type="button";a.onclick=function(){go("t-"+t.id)};g.appendChild(a)});
+  view.appendChild(g);footer();
+}
+function tool(t){
+  view.innerHTML="";
+  var b=el("button","back","&larr; All tools");b.type="button";b.onclick=function(){go("tools")};view.appendChild(b);
+  view.appendChild(el("h1","tool-title",esc(t.name)));
+  view.appendChild(el("div","tool-sub",esc(t.sub)));
+  view.appendChild(tldr(t.tldr));
+  if(t.open)view.appendChild(glass('<h3>Open item before handover</h3><p>'+esc(t.open)+'</p>',"warn"));
+  var row=el("div","pill-row");var bu=el("button","pill","Use it"),bp=el("button","pill","Update it");bu.type=bp.type="button";row.appendChild(bu);row.appendChild(bp);view.appendChild(row);
+  var body=el("div");view.appendChild(body);
+  function show(w){
+    bu.setAttribute("aria-pressed",w==="use");bp.setAttribute("aria-pressed",w==="update");body.innerHTML="";
+    if(w==="use"){stepCards(t.use,body);t.useNotes.forEach(function(n){body.appendChild(glass('<p>'+esc(n[1])+'</p>',n[0]==="warn"?"warn soft":"sun soft"))})}
+    else{
+      stepCards(t.update,body);
+      body.appendChild(sec("Prompts to copy","lbl-leadership"));
+      var pc=glass("");t.prompts.forEach(function(p){pc.appendChild(pbox(p[0],p[1]))});body.appendChild(pc);
+      body.appendChild(glass('<h3>Test it before you upload</h3><p>'+esc(t.test)+'</p><p class="repo">Repo: <code>'+esc(t.repo)+'</code>. Then follow the loop on the Start page, steps six and seven.</p>',"soft"));
+    }
+  }
+  bu.onclick=function(){show("use")};bp.onclick=function(){show("update")};show("use");footer();
+}
+function fix(){
+  view.innerHTML="";
+  view.appendChild(el("div","hub-hero",'<h1 class="hero-headline">Something broke.<br><em>Here is the fix.</em></h1>'));
+  view.appendChild(tldr("Most problems fix themselves with your backup copy. Upload the backup with the same file name and you are back where you started."));
+  view.appendChild(sec("Common problems","lbl-coral"));
+  FIX.forEach(function(f){view.appendChild(glass('<h3>'+esc(f[0])+'</h3><p>'+esc(f[1])+'</p>',"soft"))});
+  footer();
+}
+function footer(){view.appendChild(el("div","hub-footer",'<strong>Morning Belle</strong><span class="dot"></span><span>Tool Tutorials</span><span class="dot"></span><span>Internal use only</span><span class="dot"></span><span class="foot-leaf"><svg viewBox="0 0 200 200"><use href="#leaf"/></svg></span>'))}
+
+var dock=document.getElementById("dock"),pill=dock.querySelector(".dock-pill"),dbtns=[].slice.call(dock.querySelectorAll("button"));
+function place(id){
+  var key=id.indexOf("t-")===0?"tools":id,a=dbtns.filter(function(b){return b.dataset.go===key})[0];
+  dbtns.forEach(function(b){if(b===a)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  if(a){pill.style.setProperty("--pill",a.dataset.c);pill.style.left=a.offsetLeft+"px";pill.style.width=a.offsetWidth+"px"}
+}
+function go(id,noPush){
+  var tl=id.indexOf("t-")===0?TOOLS.filter(function(t){return "t-"+t.id===id})[0]:null;
+  if(id.indexOf("t-")===0&&!tl)id="tools";
+  if(tl)tool(tl);else if(id==="tools")tools();else if(id==="c101")c101();else if(id==="fix")fix();else{id="start";home()}
+  place(id);window.scrollTo(0,0);
+  if(!noPush){try{history.replaceState(null,"","#"+id)}catch(e){try{location.hash=id}catch(x){}}}
+}
+dbtns.forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
+window.addEventListener("hashchange",function(){go(location.hash.slice(1)||"start",true)});
+window.addEventListener("resize",function(){var h=location.hash.slice(1)||"start";place(h)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){place(location.hash.slice(1)||"start")});
+go(location.hash.slice(1)||"start",true);
+</script>
+</body>
+</html>
